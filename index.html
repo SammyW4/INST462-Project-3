@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What Makes a Hit Song?</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+  <div class="blob blob-green"></div>
+  <div class="blob blob-pink"></div>
+  <div class="blob blob-purple"></div>
+
+  <header class="hero">
+    <nav class="topbar">
+      <div class="brand">
+        <div class="brand-dot">♫</div>
+        <span>Wrapped Pattern Lab</span>
+      </div>
+      <a href="#story" class="nav-button">Explore</a>
+    </nav>
+
+    <div class="hero-copy">
+      <p class="eyebrow">Interactive Data Story</p>
+      <h1>What Makes a Hit Song?</h1>
+      <p>
+        This project explores whether popular songs share patterns in danceability,
+        energy, valence, and tempo. Scroll through each feature, filter by genre,
+        and compare the top songs to see what actually stands out.
+      </p>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <span id="totalSongs">0</span>
+        <p>songs loaded</p>
+      </div>
+      <div>
+        <span>4</span>
+        <p>features</p>
+      </div>
+      <div>
+        <span>1</span>
+        <p>big question</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="story">
+    <section class="setup">
+      <div>
+        <p class="eyebrow">The Setup</p>
+        <h2>Each section checks one feature at a time.</h2>
+        <p>
+          Instead of putting every variable on one crowded graph, this story moves step by step.
+          Users can check danceability, energy, valence, and tempo against streams, then use the
+          genre filter to see if the pattern changes.
+        </p>
+      </div>
+
+      <div class="control-panel">
+        <label for="genreFilter">Filter by genre</label>
+        <select id="genreFilter">
+          <option value="all">All genres</option>
+        </select>
+
+        <label for="featureSelect">Jump to feature</label>
+        <select id="featureSelect">
+          <option value="danceability">Danceability</option>
+          <option value="energy">Energy</option>
+          <option value="valence">Valence</option>
+          <option value="bpm">Tempo / BPM</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="scrolly">
+      <article class="steps">
+        <section class="step active" data-feature="danceability">
+          <p class="step-number">01</p>
+          <h2>Are hit songs easy to dance to?</h2>
+          <p>
+            Danceability measures how suitable a track feels for dancing. In this step,
+            users compare danceability against streams and check whether the most popular songs
+            also score high in danceability.
+          </p>
+          <div class="mini-question">Look for: Do high-danceability songs also have high streams?</div>
+        </section>
+
+        <section class="step" data-feature="energy">
+          <p class="step-number">02</p>
+          <h2>Do hit songs have high energy?</h2>
+          <p>
+            Energy captures intensity and activity. This section asks whether the most popular songs
+            tend to feel louder, faster, and more exciting.
+          </p>
+          <div class="mini-question">Look for: Are the highest-energy songs also the most streamed?</div>
+        </section>
+
+        <section class="step" data-feature="valence">
+          <p class="step-number">03</p>
+          <h2>Are happier songs more popular?</h2>
+          <p>
+            Valence represents musical positivity. A higher value means the song sounds happier,
+            brighter, or more upbeat. This step checks if happy-sounding songs are actually the biggest hits.
+          </p>
+          <div class="mini-question">Look for: Do the happiest songs also have the most streams?</div>
+        </section>
+
+        <section class="step" data-feature="bpm">
+          <p class="step-number">04</p>
+          <h2>Is there a perfect tempo for a hit?</h2>
+          <p>
+            Tempo shows the song speed in beats per minute. This section checks whether hit songs
+            cluster around a certain BPM range or whether successful songs exist across many speeds.
+          </p>
+          <div class="mini-question">Look for: Do the fastest songs also have the most streams?</div>
+        </section>
+
+        <section class="step final-step" data-feature="danceability">
+          <p class="step-number">05</p>
+          <h2>So what makes a hit song?</h2>
+          <p>
+            The goal is not to prove one perfect formula. The goal is to let users discover that
+            hit songs may share some traits, but the pattern changes depending on feature and genre.
+          </p>
+          <div class="mini-question">Final idea: A hit song is a mix of qualities, not one number.</div>
+        </section>
+      </article>
+
+      <aside class="visual-panel">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Current View</p>
+              <h2 id="chartTitle">Danceability vs Streams</h2>
+            </div>
+            <div class="pattern-pill" id="patternText">Checking pattern...</div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="mainChart"></canvas>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card">
+            <h3 id="featureTopTitle">Top 3 by Danceability</h3>
+            <p class="compare-note">Sorted by the selected feature. Each card still shows streams too.</p>
+            <div id="topFeatureList" class="song-list"></div>
+          </div>
+
+          <div class="compare-card">
+            <h3>Top 3 by Streams</h3>
+            <p class="compare-note">Sorted by popularity. Each card still shows the selected feature too.</p>
+            <div id="topPopularityList" class="song-list"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="ending">
+      <p class="eyebrow">Takeaway</p>
+      <h2>No single feature guarantees a hit.</h2>
+      <p>
+        Users can discover that some hit songs have high danceability or energy, but the answer changes
+        by feature and genre. The interaction matters because filtering and comparing changes what patterns
+        users notice.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Project 3 | Spotify Wrapped 2025 Top Songs | Interactive Pattern Story</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
